@@ -25,7 +25,8 @@
     var cur = working[0];
     if (!finished && !cur) return;
     var chip = el("div", "bc-chip");
-    if (finished) {
+    // A build still running matters more than one that already finished, so it takes the chip.
+    if (finished && !cur) {
       var ok = finished.state === "done";
       chip.classList.add(ok ? "bc-ok" : "bc-bad");
       chip.appendChild(el("strong", "", ok ? "✓ Build complete" : "Build failed"));
