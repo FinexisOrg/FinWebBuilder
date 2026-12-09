@@ -1,0 +1,218 @@
+{
+  "kind": "compare",
+  "id": "build-a-calculator-that-calculates-the-diffrent-",
+  "title": "Cost of building calculators with Claude Haiku as the research agent",
+  "subject": "calculator type",
+  "currency": "SGD",
+  "periodLabel": "Year of building",
+  "scope": "The Anthropic API cost of building web calculators of five types with an AI pipeline: Claude Haiku 5.5 as the price-research sub-agent (tokens plus web search fees) and Claude Opus 5.5 as the builder agent that plans, writes and validates the file. Costs are per year for the number of builds you set (default 100), in SGD at 1 USD = S$1.296.",
+  "limits": "Token and search counts per build are estimates for a typical run, not measured; a hard topic can use several times more. Excludes prompt caching and Batch API discounts (which would cut costs), US-only inference (+10%), failed runs and retries, hosting, developer time and GST. Anthropic bills in USD, so the SGD figure moves with the exchange rate. Prices checked 9 Dec 2026.",
+  "fx": {},
+  "minStartYear": 2026,
+  "defaultGrowth": 0,
+  "components": [
+    {
+      "id": "haiku",
+      "label": "Haiku research tokens",
+      "kind": "recurring",
+      "driver": "builds"
+    },
+    {
+      "id": "search",
+      "label": "Web search fees",
+      "kind": "recurring",
+      "driver": "builds"
+    },
+    {
+      "id": "builder",
+      "label": "Opus builder agent tokens",
+      "kind": "recurring",
+      "driver": "builds"
+    }
+  ],
+  "drivers": [
+    {
+      "id": "builds",
+      "label": "Calculators built or refreshed",
+      "unit": "builds a year",
+      "default": 100,
+      "min": 1,
+      "max": 2000,
+      "step": 1,
+      "note": "Every cost here scales with the number of builds; refreshing a calculator's prices costs about the same as building it."
+    }
+  ],
+  "groups": [
+    {
+      "id": "compare",
+      "label": "Compare calculators",
+      "growth": 0
+    },
+    {
+      "id": "other",
+      "label": "Estimate, projection and probability",
+      "growth": 0
+    }
+  ],
+  "items": [
+    {
+      "id": "compare-simple",
+      "group": "compare",
+      "name": "Compare calculator",
+      "option": "3 options, today's prices only",
+      "currency": "SGD",
+      "duration": 3,
+      "priceYear": 2026,
+      "locked": false,
+      "costs": {
+        "default": {
+          "haiku": 29.08,
+          "search": 31.1,
+          "builder": 194.4
+        }
+      },
+      "history": [],
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified": "2026-12-09",
+        "type": "official"
+      },
+      "notes": "e.g. EV vs petrol car: 3 options, one or two per research call. Per build: 3 Claude Haiku 5.5 research calls, each about 300,000 input tokens summed over its turns and 8,000 output tokens, with 8 web searches; the Claude Opus 5.5 builder (planning, writing, validate fixes) uses about 300,000 input and 15,000 output tokens. Prices from Anthropic's pricing page, checked 9 Dec 2026: Haiku 5.5 US$0.10/US$0.50 per million input/output tokens for prompts up to 100,000 tokens and US$0.50/US$2.50 above that; assumed 70% of research tokens in the lower tier, giving a blend of US$0.22 input and US$1.10 output. Web search US$10 per 1,000 searches; web fetch has no charge beyond tokens. Opus 5.5 US$4 input and US$20 output per million. Converted at 1 USD = S$1.296 (mid-market, early Dec 2026, currency.wiki and Investing Cube). Amounts are per year at 100 builds; token counts and search counts are estimates, not measured."
+    },
+    {
+      "id": "compare-history",
+      "group": "compare",
+      "name": "Compare calculator with price history",
+      "option": "5 to 6 providers with 3 years of past prices",
+      "currency": "SGD",
+      "duration": 3,
+      "priceYear": 2026,
+      "locked": false,
+      "costs": {
+        "default": {
+          "haiku": 58.16,
+          "search": 93.31,
+          "builder": 388.8
+        }
+      },
+      "history": [],
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified": "2026-12-09",
+        "type": "official"
+      },
+      "notes": "e.g. 5 to 6 providers, each needing dated archive and review prices, so more searches per call and more builder turns. Per build: 6 Claude Haiku 5.5 research calls, each about 300,000 input tokens summed over its turns and 8,000 output tokens, with 12 web searches; the Claude Opus 5.5 builder (planning, writing, validate fixes) uses about 600,000 input and 30,000 output tokens. Prices from Anthropic's pricing page, checked 9 Dec 2026: Haiku 5.5 US$0.10/US$0.50 per million input/output tokens for prompts up to 100,000 tokens and US$0.50/US$2.50 above that; assumed 70% of research tokens in the lower tier, giving a blend of US$0.22 input and US$1.10 output. Web search US$10 per 1,000 searches; web fetch has no charge beyond tokens. Opus 5.5 US$4 input and US$20 output per million. Converted at 1 USD = S$1.296 (mid-market, early Dec 2026, currency.wiki and Investing Cube). Amounts are per year at 100 builds; token counts and search counts are estimates, not measured."
+    },
+    {
+      "id": "estimate",
+      "group": "other",
+      "name": "Estimate calculator",
+      "option": "Line items with low, standard and premium tiers",
+      "currency": "SGD",
+      "duration": 3,
+      "priceYear": 2026,
+      "locked": false,
+      "costs": {
+        "default": {
+          "haiku": 48.47,
+          "search": 64.8,
+          "builder": 324
+        }
+      },
+      "history": [],
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified": "2026-12-09",
+        "type": "official"
+      },
+      "notes": "e.g. a renovation cost estimate: several groups of lines, each with low and high prices at every quality level. Per build: 5 Claude Haiku 5.5 research calls, each about 300,000 input tokens summed over its turns and 8,000 output tokens, with 10 web searches; the Claude Opus 5.5 builder (planning, writing, validate fixes) uses about 500,000 input and 25,000 output tokens. Prices from Anthropic's pricing page, checked 9 Dec 2026: Haiku 5.5 US$0.10/US$0.50 per million input/output tokens for prompts up to 100,000 tokens and US$0.50/US$2.50 above that; assumed 70% of research tokens in the lower tier, giving a blend of US$0.22 input and US$1.10 output. Web search US$10 per 1,000 searches; web fetch has no charge beyond tokens. Opus 5.5 US$4 input and US$20 output per million. Converted at 1 USD = S$1.296 (mid-market, early Dec 2026, currency.wiki and Investing Cube). Amounts are per year at 100 builds; token counts and search counts are estimates, not measured."
+    },
+    {
+      "id": "projection",
+      "group": "other",
+      "name": "Projection calculator",
+      "option": "Today's price plus yearly growth rates",
+      "currency": "SGD",
+      "duration": 3,
+      "priceYear": 2026,
+      "locked": false,
+      "costs": {
+        "default": {
+          "haiku": 29.08,
+          "search": 31.1,
+          "builder": 259.2
+        }
+      },
+      "history": [],
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified": "2026-12-09",
+        "type": "official"
+      },
+      "notes": "e.g. future property or school fees: today's price and recent growth; some figures come from official data tools instead of search. Per build: 3 Claude Haiku 5.5 research calls, each about 300,000 input tokens summed over its turns and 8,000 output tokens, with 8 web searches; the Claude Opus 5.5 builder (planning, writing, validate fixes) uses about 400,000 input and 20,000 output tokens. Prices from Anthropic's pricing page, checked 9 Dec 2026: Haiku 5.5 US$0.10/US$0.50 per million input/output tokens for prompts up to 100,000 tokens and US$0.50/US$2.50 above that; assumed 70% of research tokens in the lower tier, giving a blend of US$0.22 input and US$1.10 output. Web search US$10 per 1,000 searches; web fetch has no charge beyond tokens. Opus 5.5 US$4 input and US$20 output per million. Converted at 1 USD = S$1.296 (mid-market, early Dec 2026, currency.wiki and Investing Cube). Amounts are per year at 100 builds; token counts and search counts are estimates, not measured."
+    },
+    {
+      "id": "probability",
+      "group": "other",
+      "name": "Probability calculator",
+      "option": "Published rates and odds",
+      "currency": "SGD",
+      "duration": 3,
+      "priceYear": 2026,
+      "locked": false,
+      "costs": {
+        "default": {
+          "haiku": 19.39,
+          "search": 20.74,
+          "builder": 194.4
+        }
+      },
+      "history": [],
+      "source": {
+        "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+        "verified": "2026-12-09",
+        "type": "official"
+      },
+      "notes": "e.g. odds or risk rates from published statistics; few figures to research. Per build: 2 Claude Haiku 5.5 research calls, each about 300,000 input tokens summed over its turns and 8,000 output tokens, with 8 web searches; the Claude Opus 5.5 builder (planning, writing, validate fixes) uses about 300,000 input and 15,000 output tokens. Prices from Anthropic's pricing page, checked 9 Dec 2026: Haiku 5.5 US$0.10/US$0.50 per million input/output tokens for prompts up to 100,000 tokens and US$0.50/US$2.50 above that; assumed 70% of research tokens in the lower tier, giving a blend of US$0.22 input and US$1.10 output. Web search US$10 per 1,000 searches; web fetch has no charge beyond tokens. Opus 5.5 US$4 input and US$20 output per million. Converted at 1 USD = S$1.296 (mid-market, early Dec 2026, currency.wiki and Investing Cube). Amounts are per year at 100 builds; token counts and search counts are estimates, not measured."
+    }
+  ],
+  "defaults": {
+    "slots": [
+      "compare-simple",
+      "estimate",
+      "projection"
+    ]
+  },
+  "version": 1,
+  "updated": "2026-12-09",
+  "buildLog": [
+    {
+      "round": "First build",
+      "label": "Reading fetched pages",
+      "model": "claude-haiku-5-5",
+      "input": 48718,
+      "output": 2806,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "searches": 3,
+      "fetches": 0,
+      "billing": "subscription",
+      "reportedUsd": 0.036274799999999996,
+      "at": "2026-12-09T11:07:45.019Z"
+    },
+    {
+      "round": "First build",
+      "label": "Planning, checking and writing",
+      "model": "claude-opus-5-5",
+      "input": 26,
+      "output": 12477,
+      "cacheRead": 187528,
+      "cacheWrite": 70890,
+      "searches": 0,
+      "fetches": 0,
+      "billing": "subscription",
+      "reportedUsd": 0.7142176000000001,
+      "at": "2026-12-09T11:07:45.019Z"
+    }
+  ]
+}
