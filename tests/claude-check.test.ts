@@ -29,7 +29,7 @@ describe("Claude link check", () => {
   });
 });
 
-import { checkSecretShape, encryptForGitHub } from "@/lib/github-secrets";
+import { checkSecretShape, resolveSecretValue, encryptForGitHub } from "@/lib/github-secrets";
 import sodium from "libsodium-wrappers";
 
 describe("Setup secrets", () => {
@@ -50,5 +50,20 @@ describe("Setup secrets", () => {
     const opened = sodium.crypto_box_seal_open(sodium.from_base64(sealed, sodium.base64_variants.ORIGINAL), pair.publicKey, pair.privateKey);
     expect(sodium.to_string(opened)).toBe("secret-value");
     expect(sealed).not.toContain("secret-value");
+  });
+});
+
+describe("resolveSecretValue", () => {
+  const key = "sk-ant-api03-" + "a".repeat(50);
+  it("accepts a clean or edge-padded value as is", () => {
+    expect(resolveSecretValue("ANTHROPIC_API_KEY", key)).toEqual({ value: key, cleaned: false, problem: null });
+    expect(resolveSecretValue("ANTHROPIC_API_KEY", `  ${key}\n`)).toMatchObject({ value: key, problem: null });
+  });
+  it("removes spaces and line breaks inside a pasted value", () => {
+    const messy = `${key.slice(0, 20)} \n ${key.slice(20)}`;
+    expect(resolveSecretValue("ANTHROPIC_API_KEY", messy)).toEqual({ value: key, cleaned: true, problem: null });
+  });
+  it("still rejects a wrong kind of value", () => {
+    expect(resolveSecretValue("CLAUDE_CODE_OAUTH_TOKEN", `${key.slice(0, 20)} ${key.slice(20)}`).problem).toMatch(/sk-ant-oat/);
   });
 });
