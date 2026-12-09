@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { dispatchWorkflow, githubConfig, passcodeOk, planId, readPlanFile } from "@/lib/github";
+import { claudeKeyBlock } from "@/lib/github-secrets";
 import { fallbackPlan, PlanSchema } from "@/lib/plan";
 import { cachedItemIds, newPlanId, planWithApi } from "@/lib/plan-server";
 
@@ -28,6 +29,8 @@ export async function POST(request: Request) {
     }
     return Response.json({ status: "ready", plan: draft, cached: cachedItemIds(draft) });
   }
+  const noKey = await claudeKeyBlock(cfg);
+  if (noKey) return Response.json({ error: noKey, code: "no-claude-key" }, { status: 412 });
   const id = newPlanId();
   const status = await dispatchWorkflow(cfg, "plan-calculator.yml", { topic, plan_id: id });
   // If the scoping step can't start, the fallback plan still lets the reader build.

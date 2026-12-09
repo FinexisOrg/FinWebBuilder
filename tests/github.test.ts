@@ -29,3 +29,22 @@ describe("describeRun", () => {
     expect(describeRun(run({ status: "queued" }), undefined)).toMatchObject({ state: "queued", step: "Waiting to start" });
   });
 });
+
+describe("claudeKeyBlock", () => {
+  const cfg = { repo: "o/r", token: "t" };
+  const status = (github: boolean, key: boolean, oauth = false) => async () => ({ github: { ok: github, message: "" }, secrets: { CLAUDE_CODE_OAUTH_TOKEN: oauth, ANTHROPIC_API_KEY: key } });
+  it("blocks when no key is saved", async () => {
+    const { claudeKeyBlock, NO_CLAUDE_KEY_MESSAGE } = await import("@/lib/github-secrets");
+    expect(await claudeKeyBlock(cfg, status(true, false))).toBe(NO_CLAUDE_KEY_MESSAGE);
+  });
+  it("allows either credential", async () => {
+    const { claudeKeyBlock } = await import("@/lib/github-secrets");
+    expect(await claudeKeyBlock(cfg, status(true, true))).toBeNull();
+    expect(await claudeKeyBlock(cfg, status(true, false, true))).toBeNull();
+  });
+  it("fails open when the secrets can't be read", async () => {
+    const { claudeKeyBlock } = await import("@/lib/github-secrets");
+    expect(await claudeKeyBlock(cfg, status(false, false))).toBeNull();
+    expect(await claudeKeyBlock(cfg, async () => { throw new Error("x"); })).toBeNull();
+  });
+});
