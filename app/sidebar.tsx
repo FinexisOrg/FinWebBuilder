@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BuildProgressCard } from "./build-progress";
 
 export type SidebarCalculator = { id: string; title: string };
 export type View = "home" | "all" | "setup" | "check";
@@ -83,6 +84,7 @@ export function Sidebar({ calculators, view, onView }: { calculators: SidebarCal
       <button type="button" className="px-1 py-1 text-left text-base font-semibold" onClick={() => onView("home")}>
         Finexis calculators
       </button>
+      <BuildProgressCard />
       <button type="button" aria-current={view === "home" ? "page" : undefined} className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-left hover:border-accent ${view === "home" ? "border-accent bg-chip font-semibold" : "border-border bg-surface"}`} onClick={() => onView("home")}>
         <span aria-hidden="true">＋</span> New calculator
       </button>
