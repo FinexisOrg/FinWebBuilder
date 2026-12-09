@@ -2,6 +2,7 @@ import { z } from "zod";
 import { dispatchWorkflow, githubConfig, passcodeOk } from "@/lib/github";
 import { claudeKeyBlock } from "@/lib/github-secrets";
 import { PlanChoiceSchema } from "@/lib/plan";
+import { spendBlock } from "@/lib/spend-server";
 import { KINDS } from "@/lib/spec";
 
 /**
@@ -41,6 +42,9 @@ export async function POST(request: Request) {
 
   const noKey = await claudeKeyBlock(cfg);
   if (noKey) return Response.json({ error: noKey, code: "no-claude-key" }, { status: 412 });
+
+  const overLimit = await spendBlock(cfg);
+  if (overLimit) return Response.json({ error: overLimit, code: "spend-limit" }, { status: 429 });
 
   const inputs: Record<string, string> =
     body.mode === "new"

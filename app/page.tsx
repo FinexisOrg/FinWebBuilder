@@ -1,12 +1,18 @@
 import { listCalculators } from "@/lib/data";
 import { describeSpec } from "@/lib/spec";
 import { formatSgd, summariseBuildLog } from "@/lib/pricing";
+import { spendNow } from "@/lib/spend-server";
+import { githubConfig } from "@/lib/github";
+import { readLimit } from "@/lib/spend-server";
 import { HomeShell } from "./home-shell";
 
-export default function Home() {
+export default async function Home() {
   const calculators = listCalculators();
+  const { months, thisMonthSgd } = spendNow();
+  const limit = await readLimit(githubConfig());
   return (
     <HomeShell
+      spend={{ months, thisMonthSgd, limit }}
       calculators={calculators.map((c) => ({ id: c.id, title: c.title }))}
       header={
         <>
