@@ -1,0 +1,219 @@
+{
+  "kind": "compare",
+  "id": "build-me-a-calculator-on-a-trending-topic-in-202",
+  "title": "Foldable phones in 2026: iPhone Duo vs Galaxy Z Fold8 vs Pixel 11 Pro Fold",
+  "subject": "phone",
+  "currency": "SGD",
+  "periodLabel": "Year of ownership",
+  "scope": "The cost of owning one of 2026's new foldable phones in Singapore for 3 years, compared with a regular flagship (iPhone 18 Pro Max). It counts the official launch price at base 256GB storage, one official or own-brand case, a 2-year accidental-damage plan bought on day one (AppleCare+ or Samsung Care+), and a 2TB cloud storage plan (iCloud+ or Google's 2TB plan) each year. All prices are S$ with GST, checked on 9 Dec 2026.",
+  "limits": "Not included: trade-in or resale value, telco contract subsidies, store promotions (Samsung has S$50 off the Fold8 until 7 Jan 2027 and Google S$160 off the Pixel 11 Pro Fold until 29 Dec 2026), a charger (none of these phones comes with one in the box), mobile plans, and claim fees or out-of-warranty repairs. An iPhone Duo inner screen costs S$1,549 to replace without AppleCare+, or S$148 with it. Google sells no accidental-damage plan for Pixels in Singapore, so the Pixel's protection cost is S$0. Some figures come from retailers or reviews, not the maker; each item's notes say which.",
+  "fx": {},
+  "minStartYear": 2026,
+  "defaultGrowth": 0.02,
+  "components": [
+    {
+      "id": "device",
+      "label": "Phone price (256GB)",
+      "kind": "oneoff"
+    },
+    {
+      "id": "case",
+      "label": "Case",
+      "kind": "oneoff"
+    },
+    {
+      "id": "protection",
+      "label": "2-year damage protection plan",
+      "kind": "oneoff"
+    },
+    {
+      "id": "cloud",
+      "label": "2TB cloud storage",
+      "kind": "recurring"
+    }
+  ],
+  "drivers": [],
+  "groups": [
+    {
+      "id": "book",
+      "label": "Book-style foldable",
+      "growth": 0.02
+    },
+    {
+      "id": "flip",
+      "label": "Flip foldable",
+      "growth": 0.02
+    },
+    {
+      "id": "slab",
+      "label": "Regular flagship",
+      "growth": 0.02
+    }
+  ],
+  "items": [
+    {
+      "id": "iphone-duo",
+      "group": "book",
+      "name": "Apple iPhone Duo",
+      "option": "256GB, Apple's first foldable",
+      "currency": "SGD",
+      "duration": 3,
+      "priceYear": 2026,
+      "locked": false,
+      "costs": {
+        "default": {
+          "device": 3099,
+          "case": 109,
+          "protection": 499,
+          "cloud": 167.76
+        }
+      },
+      "history": [],
+      "source": {
+        "url": "https://www.apple.com/sg/shop/buy-iphone/iphone-duo",
+        "verified": "2026-12-09",
+        "type": "official"
+      },
+      "notes": "Phone: S$3,099 for 256GB on apple.com/sg, seen 9 Dec 2026. It went on sale in Singapore on 23 Oct 2026, and Mothership reported the same price. Case: Apple iPhone Duo Case at S$109, from the Harvey Norman SG listing and TheSmartLocal (secondary, not shown on apple.com/sg). Protection: AppleCare+ for iPhone Duo at S$499 for 2 years, paid once. Sources are HardwareZone (20 Oct 2026, https://www.hardwarezone.com.sg/mobile/smartphones/apple-iphone-duo-singapore-repair-cost-applecare), just2me (5 Nov 2026) and Challenger, all secondary. With AppleCare+ an inner-display claim costs S$148; without it the repair costs S$1,549. Cloud: iCloud+ 2TB at S$13.98 a month x 12 = S$167.76 a year, from Apple's iCloud+ price table (https://support.apple.com/en-us/108047)."
+    },
+    {
+      "id": "galaxy-z-fold8",
+      "group": "book",
+      "name": "Samsung Galaxy Z Fold8",
+      "option": "12GB + 256GB",
+      "currency": "SGD",
+      "duration": 3,
+      "priceYear": 2026,
+      "locked": false,
+      "costs": {
+        "default": {
+          "device": 2498,
+          "case": 98,
+          "protection": 388,
+          "cloud": 167.88
+        }
+      },
+      "history": [],
+      "source": {
+        "url": "https://news.samsung.com/sg/singapore-pricing-and-availability-samsung-galaxy-z-fold8-ultra-galaxy-z-fold8-galaxy-z-flip8-galaxy-watch9-watch-ultra2",
+        "verified": "2026-12-09",
+        "type": "official"
+      },
+      "notes": "Phone: S$2,498 launch price for 12+256GB, from Samsung Singapore's newsroom (22 Jul 2026). samsung.com/sg has S$50 off at checkout until 7 Jan 2027, which is not counted. Case: Silicone Magnet Case at S$98, from the same newsroom release. Protection: Samsung Care+ for 24 months at S$388 usual price (S$339 discounted), from samsung.com/sg/offer/samsung-care-plus/mobile/ via search on 9 Dec 2026. The table there covers the Fold8 and Fold8 Ultra together, and an earlier garbled snippet read S$398, so check the page before you buy. Cloud: Google's 2TB plan (Google AI Plus, 2 TB) at S$13.99 a month x 12 = S$167.88 a year. That price is from xsquare.com.sg, citing Google's SG plans page as of 20 Aug 2026 (secondary). Samsung has no paid cloud storage tier in SG."
+    },
+    {
+      "id": "pixel-11-pro-fold",
+      "group": "book",
+      "name": "Google Pixel 11 Pro Fold",
+      "option": "16GB + 256GB",
+      "currency": "SGD",
+      "duration": 3,
+      "priceYear": 2026,
+      "locked": false,
+      "costs": {
+        "default": {
+          "device": 2499,
+          "case": 92,
+          "protection": 0,
+          "cloud": 167.88
+        }
+      },
+      "history": [],
+      "source": {
+        "url": "https://store.google.com/sg/config/pixel_11_pro_fold?hl=en-GB",
+        "verified": "2026-12-09",
+        "type": "official"
+      },
+      "notes": "Phone: 'From SGD 2,499' for 256GB on Google Store SG, from search results on 9 Dec 2026, on sale from 20 Aug 2026. Littlebigreddot and Alvinology (17 Aug 2026) confirm it. Google has S$160 off until 29 Dec 2026, which is not counted. Case: the official Pixelsnap case for the Fold showed no S$ price on Google Store SG. S$92 is an Amazon.sg marketplace listing (S$92.14, secondary); it is US$79.99 on Google's US store. Protection: S$0, because no Google accidental-damage plan was found for sale in Singapore. Inner-screen repairs are paid in full. Cloud: Google 2TB plan at S$13.99 a month x 12 = S$167.88 a year (xsquare.com.sg, citing Google's SG plans page, 20 Aug 2026)."
+    },
+    {
+      "id": "galaxy-z-flip8",
+      "group": "flip",
+      "name": "Samsung Galaxy Z Flip8",
+      "option": "12GB + 256GB",
+      "currency": "SGD",
+      "duration": 3,
+      "priceYear": 2026,
+      "locked": false,
+      "costs": {
+        "default": {
+          "device": 1678,
+          "case": 68,
+          "protection": 298,
+          "cloud": 167.88
+        }
+      },
+      "history": [],
+      "source": {
+        "url": "https://news.samsung.com/sg/singapore-pricing-and-availability-samsung-galaxy-z-fold8-ultra-galaxy-z-fold8-galaxy-z-flip8-galaxy-watch9-watch-ultra2",
+        "verified": "2026-12-09",
+        "type": "official"
+      },
+      "notes": "Phone: S$1,678 launch price for 12+256GB, from Samsung Singapore's newsroom (22 Jul 2026). Courts lists S$1,628, which is S$50 off. Case: Flipsuit Case at S$68, from the same newsroom release. Protection: Samsung Care+ for 24 months at S$298 usual price (S$260 discounted), from samsung.com/sg/offer/samsung-care-plus/mobile/ via search on 9 Dec 2026. The phonerepairshops.sg review (Oct 2026) gives the same figure. Cloud: Google's 2TB plan at S$13.99 a month x 12 = S$167.88 a year (xsquare.com.sg, citing Google's SG plans page, 20 Aug 2026)."
+    },
+    {
+      "id": "iphone-18-pro-max",
+      "group": "slab",
+      "name": "Apple iPhone 18 Pro Max",
+      "option": "256GB, non-folding baseline",
+      "currency": "SGD",
+      "duration": 3,
+      "priceYear": 2026,
+      "locked": false,
+      "costs": {
+        "default": {
+          "device": 2099,
+          "case": 75,
+          "protection": 339,
+          "cloud": 167.76
+        }
+      },
+      "history": [],
+      "source": {
+        "url": "https://www.apple.com/sg/shop/buy-iphone/iphone-18-pro",
+        "verified": "2026-12-09",
+        "type": "official"
+      },
+      "notes": "Phone: S$2,099 for 256GB on apple.com/sg, seen 9 Dec 2026. It has been on sale since 18 Sep 2026. Case: Silicone Case with MagSafe at S$75, from the Harvey Norman SG listing (single secondary source). Protection: AppleCare+ at S$339 for 2 years, paid once. Courts, Challenger (list price) and The Money Bees all agree (secondary). Claims cost S$42 for the screen and S$148 for other damage. Cloud: iCloud+ 2TB at S$13.98 a month x 12 = S$167.76 a year (https://support.apple.com/en-us/108047)."
+    }
+  ],
+  "defaults": {
+    "slots": [
+      "iphone-duo",
+      "galaxy-z-fold8",
+      "pixel-11-pro-fold"
+    ]
+  },
+  "version": 1,
+  "updated": "2026-12-09",
+  "buildLog": [
+    {
+      "round": "First build",
+      "label": "Reading fetched pages",
+      "model": "claude-haiku-5-5",
+      "input": 630124,
+      "output": 42034,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "searches": 36,
+      "fetches": 0,
+      "billing": "subscription",
+      "reportedUsd": 0.4440293999999999,
+      "at": "2026-12-09T12:21:24.389Z"
+    },
+    {
+      "round": "First build",
+      "label": "Planning, checking and writing",
+      "model": "claude-opus-5-5",
+      "input": 68,
+      "output": 24084,
+      "cacheRead": 660261,
+      "cacheWrite": 102696,
+      "searches": 0,
+      "fetches": 0,
+      "billing": "subscription",
+      "reportedUsd": 1.2281971999999999,
+      "at": "2026-12-09T12:21:24.389Z"
+    }
+  ]
+}
