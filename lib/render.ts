@@ -85,6 +85,24 @@ export function refineWidget(spec: Spec): string {
   return `<div id="refine-root"></div>${style}<script>${read("refine.js").replace("__REFINE_CONFIG__", () => config)}</script>`;
 }
 
+/** A small chip, bottom left, that shows a build running now (or just finished) on any calculator page. Hidden when the builder is idle. */
+export function buildChipWidget(spec: Spec): string {
+  const style = `<style>
+#build-chip-root{position:fixed;left:16px;bottom:16px;z-index:49;font:13px Geist,system-ui,sans-serif;color:#f2f6fc;max-width:min(320px,calc(100vw - 32px))}
+#build-chip-root .bc-chip{display:grid;gap:6px;background:#10213d;border:1px solid #4f8df5;border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.25);position:relative}
+#build-chip-root .bc-ok{border-color:#2fa36b}#build-chip-root .bc-bad{border-color:#ffd98a}
+#build-chip-root strong{font-weight:600;padding-right:18px;overflow-wrap:anywhere}
+#build-chip-root .bc-t{color:#a9b8d0;font-size:12px}
+#build-chip-root .bc-bar{height:6px;background:#1a3056;border-radius:99px;overflow:hidden}#build-chip-root .bc-bar i{display:block;height:100%;background:#2563eb;border-radius:99px}
+#build-chip-root .bc-open{color:#4f8df5;font-size:12px;text-decoration:underline}
+#build-chip-root .bc-ok .bc-open[href]{background:#2563eb;color:#fff;text-decoration:none;text-align:center;border-radius:8px;padding:6px;font-weight:600;font-size:13px}
+#build-chip-root .bc-x{position:absolute;top:6px;right:8px;background:none;border:0;color:#a9b8d0;cursor:pointer;font-size:14px}
+@media print{#build-chip-root{display:none}}
+</style>`;
+  const config = JSON.stringify({ slug: spec.id }).replace(/</g, "\\u003c");
+  return `<div id="build-chip-root" role="status" aria-live="polite"></div>${style}<script>${read("build-chip.js").replace("__CHIP_CONFIG__", () => config)}</script>`;
+}
+
 /** The full calculator page: the kind's template with the shared styles and scripts and this spec built in. */
 export function renderCalculatorHtml(spec: Spec, template = read(KIND_FILES[spec.kind].template)): string {
   // The page script only needs what it renders; the build log is shown by the section below.
@@ -102,5 +120,5 @@ export function renderCalculatorHtml(spec: Spec, template = read(KIND_FILES[spec
   html = html.replace("<body>", () => "<body>" + nav);
   // The page script also contains the text "</body>", so insert before the real closing tag (the last one).
   const end = html.lastIndexOf("</body>");
-  return html.slice(0, end) + buildCostSection(spec) + refineWidget(spec) + html.slice(end);
+  return html.slice(0, end) + buildCostSection(spec) + refineWidget(spec) + buildChipWidget(spec) + html.slice(end);
 }

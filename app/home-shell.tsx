@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { BuildProgress } from "./build-progress";
 import { BuilderPanel, ClaudeLinkCheck, PasscodeField, RemovePanel, SetupPanel } from "./builder-forms";
 import { Sidebar, type SidebarCalculator, type View } from "./sidebar";
 
@@ -34,7 +33,6 @@ export function HomeShell({ calculators, header, cards }: { calculators: Sidebar
             <>
               {header}
               <BuilderPanel calculators={calculators} passcode={passcode} setPasscode={setPasscode} />
-              <BuildProgress />
             </>
           ) : view === "all" ? (
             <>

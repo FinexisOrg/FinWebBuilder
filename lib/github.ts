@@ -51,6 +51,10 @@ export interface RunSummary {
   progress: number;
   startedAt: string;
   url: string;
+  /** The calculator this run built or refined, once known. */
+  slug?: string;
+  /** When a finished run ended. */
+  finishedAt?: string;
 }
 
 interface ApiRun {
@@ -61,6 +65,7 @@ interface ApiRun {
   status: string;
   conclusion: string | null;
   created_at: string;
+  updated_at?: string;
   html_url: string;
 }
 interface ApiJob {
@@ -108,25 +113,65 @@ export function describeRun(run: ApiRun, job: ApiJob | undefined): RunSummary {
   const doneWeight = steps.filter((s) => s.status === "completed").reduce((sum, s) => sum + weight(s.name), 0);
   const progress = state === "done" ? 1 : total ? Math.min(0.95, doneWeight / total) : 0;
 
-  return { id: run.id, kind, title, state, step, progress, startedAt: run.created_at, url: run.html_url };
+  const finished = state === "done" || state === "failed" || state === "cancelled";
+  return {
+    id: run.id,
+    kind,
+    title,
+    state,
+    step,
+    progress,
+    startedAt: run.created_at,
+    url: run.html_url,
+    // A refinement is titled with the calculator's slug; a new build learns it from its commit (see slugFromCommit).
+    ...(kind === "refine" && /^[a-z0-9-]{1,48}$/.test(title) ? { slug: title } : {}),
+    ...(finished && run.updated_at ? { finishedAt: run.updated_at } : {}),
+  };
 }
+
+/** The calculator a build run published, read from its commit message ("Add calculator: <slug>" or "Refine <slug>: ..."). */
+export function slugFromCommit(message: string): string | null {
+  const first = message.split("\n", 1)[0];
+  return /^Add calculator: ([a-z0-9-]{1,48})$/.exec(first)?.[1] ?? /^Refine ([a-z0-9-]{1,48}):/.exec(first)?.[1] ?? null;
+}
+
+/** How long a finished build or refinement stays in the sidebar for people who haven't opened it. */
+export const FINISHED_VISIBLE_MS = 60 * 60 * 1000;
 
 const WORKFLOW_PATHS = new Set([".github/workflows/build-calculator.yml", ".github/workflows/remove-calculator.yml", ".github/workflows/plan-calculator.yml"]);
 
-/** The build and removal runs still going, with the current step of each. */
-export async function activeRuns(cfg: { repo: string; token: string }): Promise<RunSummary[]> {
+/** The commit a finished new build pushed to the default branch, for the calculator's slug. */
+async function publishedSlug(cfg: { repo: string; token: string }, run: RunSummary): Promise<string | undefined> {
+  const res = await fetch(`https://api.github.com/repos/${cfg.repo}/commits?since=${encodeURIComponent(run.startedAt)}&per_page=20`, { headers: githubHeaders(cfg.token), cache: "no-store" });
+  if (!res.ok) return undefined;
+  const commits = (await res.json()) as { commit: { message: string; committer?: { date?: string } } }[];
+  const end = Date.parse(run.finishedAt ?? "") + 120_000;
+  // Builds run one at a time, so the newest matching commit before this run ended is its own.
+  const hit = commits.find((c) => (!Number.isFinite(end) || Date.parse(c.commit.committer?.date ?? "") <= end) && slugFromCommit(c.commit.message));
+  return hit ? (slugFromCommit(hit.commit.message) ?? undefined) : undefined;
+}
+
+/**
+ * The runs the sidebar shows: builds and removals still going (running first), then builds and refinements that
+ * finished within the last hour, so a visitor who looks away still sees how it ended.
+ */
+export async function activeRuns(cfg: { repo: string; token: string }, now = Date.now()): Promise<RunSummary[]> {
   const headers = githubHeaders(cfg.token);
   const res = await fetch(`https://api.github.com/repos/${cfg.repo}/actions/runs?event=workflow_dispatch&per_page=12`, { headers, cache: "no-store" });
   if (!res.ok) return [];
   const data = (await res.json()) as { workflow_runs: ApiRun[] };
-  const runs = data.workflow_runs.filter((r) => WORKFLOW_PATHS.has(r.path) && r.status !== "completed");
-  return Promise.all(
+  const recentlyFinished = (r: ApiRun) => r.status === "completed" && (r.conclusion === "success" || r.conclusion === "failure") && now - Date.parse(r.updated_at ?? r.created_at) < FINISHED_VISIBLE_MS;
+  const runs = data.workflow_runs.filter((r) => WORKFLOW_PATHS.has(r.path) && (r.status !== "completed" || recentlyFinished(r)));
+  const summaries = await Promise.all(
     runs.map(async (run) => {
       const jobs = await fetch(`https://api.github.com/repos/${cfg.repo}/actions/runs/${run.id}/jobs`, { headers, cache: "no-store" });
       const job = jobs.ok ? ((await jobs.json()) as { jobs: ApiJob[] }).jobs[0] : undefined;
       return describeRun(run, job);
     }),
   );
+  // Removals and scopings that finished need no card; the page they came from already says so.
+  const shown = summaries.filter((r) => r.state === "running" || r.state === "queued" || r.kind === "build" || r.kind === "refine");
+  return Promise.all(shown.map(async (r) => (r.state === "done" && r.kind === "build" && !r.slug ? { ...r, slug: await publishedSlug(cfg, r) } : r)));
 }
 
 /**
