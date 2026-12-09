@@ -67,3 +67,19 @@ export async function removeSecret(cfg: Cfg, name: ClaudeSecret): Promise<{ ok: 
   const res = await fetch(`https://api.github.com/repos/${cfg.repo}/actions/secrets/${name}`, { method: "DELETE", headers: githubHeaders(cfg.token) });
   return res.status === 204 || res.status === 404 ? { ok: true, message: "Removed." } : { ok: false, message: `GitHub refused (${res.status}).` };
 }
+
+export const NO_CLAUDE_KEY_MESSAGE = "No Claude key is connected. Add an API key or subscription token in Setup first.";
+
+/**
+ * The message to show when a build can't run because no Claude credential is saved, or null when it may go ahead.
+ * Fails open: if the secrets can't be read (no GitHub connection, token lacks Secrets permission), nothing is blocked.
+ */
+export async function claudeKeyBlock(cfg: Cfg, status: typeof setupStatus = setupStatus): Promise<string | null> {
+  try {
+    const s = await status(cfg);
+    if (!s.github.ok) return null;
+    return CLAUDE_SECRETS.some((n) => s.secrets[n]) ? null : NO_CLAUDE_KEY_MESSAGE;
+  } catch {
+    return null;
+  }
+}

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { dispatchWorkflow, githubConfig, passcodeOk } from "@/lib/github";
+import { claudeKeyBlock } from "@/lib/github-secrets";
 import { PlanChoiceSchema } from "@/lib/plan";
 import { KINDS } from "@/lib/spec";
 
@@ -37,6 +38,9 @@ export async function POST(request: Request) {
 
   const cfg = githubConfig();
   if (!cfg) return Response.json({ error: "The builder isn't connected to GitHub yet." }, { status: 503 });
+
+  const noKey = await claudeKeyBlock(cfg);
+  if (noKey) return Response.json({ error: noKey, code: "no-claude-key" }, { status: 412 });
 
   const inputs: Record<string, string> =
     body.mode === "new"
