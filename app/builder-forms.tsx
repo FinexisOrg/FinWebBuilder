@@ -49,7 +49,7 @@ export function SetupPanel({ passcode }: { passcode: string }) {
       if (!res.ok) setNote({ ok: false, text: data.error ?? "Something went wrong." });
       else {
         setStatus(data);
-        if (done) setNote({ ok: true, text: done });
+        if (done) setNote({ ok: true, text: data.cleaned ? `${done} Extra spaces were removed.` : done });
         setValues({ CLAUDE_CODE_OAUTH_TOKEN: "", ANTHROPIC_API_KEY: "" });
       }
     } catch {

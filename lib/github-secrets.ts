@@ -17,6 +17,21 @@ export function checkSecretShape(name: ClaudeSecret, value: string): string | nu
   return null;
 }
 
+/**
+ * Validates a pasted credential. If it isn't accepted as typed, retries with every whitespace character removed
+ * (pasted terminal output often wraps or gains spaces) and returns that cleaned value when it passes.
+ * Never logs the value; `problem` describes what is wrong with the cleaned entry when whitespace was present.
+ */
+export function resolveSecretValue(name: ClaudeSecret, raw: string): { value: string; cleaned: boolean; problem: string | null } {
+  const first = checkSecretShape(name, raw);
+  if (!first) return { value: raw.trim(), cleaned: false, problem: null };
+  const stripped = raw.replace(/\s+/g, "");
+  if (stripped === raw.trim()) return { value: stripped, cleaned: false, problem: first };
+  const second = checkSecretShape(name, stripped);
+  if (!second) return { value: stripped, cleaned: true, problem: null };
+  return { value: raw.trim(), cleaned: false, problem: second };
+}
+
 /** Encrypts a value for GitHub with the repository's public key (a libsodium sealed box), as the secrets API requires. */
 export async function encryptForGitHub(publicKeyBase64: string, value: string): Promise<string> {
   await sodium.ready;
