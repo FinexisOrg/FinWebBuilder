@@ -63,6 +63,8 @@ export function SetupPanel({ passcode }: { passcode: string }) {
     { name: "ANTHROPIC_API_KEY" as const, title: "Claude API key (pay per use)", hint: "From the Claude Console. Starts with sk-ant-. If both are saved, the API key is used." },
   ];
 
+  const activeClaude = status?.secrets.ANTHROPIC_API_KEY ? "Claude API key" : status?.secrets.CLAUDE_CODE_OAUTH_TOKEN ? "Claude subscription token" : null;
+
   return (
     <div className="rounded-xl border border-border bg-sidebar p-6">
       <h3 className="font-semibold">Setup: connect Claude</h3>
@@ -72,6 +74,11 @@ export function SetupPanel({ passcode }: { passcode: string }) {
       </button>
       {status && (
         <p className={`mt-3 text-sm ${status.github.ok ? "" : "text-warn-fg"}`}>{status.github.ok ? "✓ " : "✗ "}{status.github.message}</p>
+      )}
+      {status?.github.ok && (
+        <p className={`mt-1 text-sm ${activeClaude ? "" : "text-warn-fg"}`} role="status">
+          {activeClaude ? `✓ Active Claude key: ${activeClaude}.` : "✗ No active Claude key. Save a subscription token or an API key below."}
+        </p>
       )}
       {status?.github.ok &&
         rows.map((r) => (
