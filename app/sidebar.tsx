@@ -4,7 +4,7 @@ import { useState } from "react";
 import { BuildProgressCard } from "./build-progress";
 
 export type SidebarCalculator = { id: string; title: string };
-export type View = "home" | "all" | "setup" | "check";
+export type View = "home" | "all" | "spend" | "setup" | "check";
 
 const RECENT_COUNT = 5;
 
@@ -70,7 +70,7 @@ function CalcLink({ c, query }: { c: SidebarCalculator; query: string }) {
 }
 
 /** The left sidebar: search, a Claude options dropdown, recent builds, and every calculator in one collapsible section. */
-export function Sidebar({ calculators, view, onView }: { calculators: SidebarCalculator[]; view: View; onView: (v: View) => void }) {
+export function Sidebar({ calculators, view, onView, spendBlocked = false }: { calculators: SidebarCalculator[]; view: View; onView: (v: View) => void; spendBlocked?: boolean }) {
   const [query, setQuery] = useState("");
   const [claudeOpen, setClaudeOpen] = useState(false);
   const [existingOpen, setExistingOpen] = useState(false);
@@ -90,6 +90,11 @@ export function Sidebar({ calculators, view, onView }: { calculators: SidebarCal
       </button>
       <button type="button" aria-current={view === "all" ? "page" : undefined} className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-left hover:border-accent ${view === "all" ? "border-accent bg-chip font-semibold" : "border-border bg-surface"}`} onClick={() => onView("all")}>
         <span aria-hidden="true">▦</span> Show all calculators
+      </button>
+
+      <button type="button" aria-current={view === "spend" ? "page" : undefined} className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-left hover:border-accent ${view === "spend" ? "border-accent bg-chip font-semibold" : "border-border bg-surface"}`} onClick={() => onView("spend")}>
+        <span aria-hidden="true">$</span> Expenditure
+        {spendBlocked && <span className="ml-auto rounded-full bg-warn-bg px-2 text-xs font-normal text-warn-fg">Limit</span>}
       </button>
 
       <div className="relative">
